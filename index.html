@@ -5,15 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bungou Stray Dogs</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
   <style>
     body {
       background-color: #09090b;
       color: #f4f4f5;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-    .font-jp {
-      font-family: 'Noto Serif JP', serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
     .card-hover {
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
@@ -23,18 +19,11 @@
       border-color: rgba(239, 68, 68, 0.5);
       box-shadow: 0 10px 25px -5px rgba(239, 68, 68, 0.15);
     }
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translate(-50%, 16px); }
-      to { opacity: 1; transform: translate(-50%, 0); }
-    }
-    .toast-enter {
-      animation: fadeInUp 0.25s ease forwards;
-    }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-red-500/30 selection:text-red-200">
 
-  <!-- Header fixe avec flou -->
+  <!-- Header -->
   <header class="sticky top-0 z-30 border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur-md">
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
       <a href="#top" class="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-800 bg-zinc-900/70 text-zinc-400 transition hover:border-zinc-700 hover:text-white" title="Haut de page">
@@ -47,7 +36,7 @@
         Bungou Stray Dogs
       </h1>
 
-      <button id="toggleSearch" class="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-800 bg-zinc-900/70 text-zinc-400 transition hover:border-zinc-700 hover:text-white" title="Rechercher un volume">
+      <button id="toggleSearch" class="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-800 bg-zinc-900/70 text-zinc-400 transition hover:border-zinc-700 hover:text-white" title="Rechercher">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
         </svg>
@@ -75,7 +64,7 @@
           href="https://anime-sama.tv/catalogue/bungou-stray-dogs/"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-900/70 px-4 py-1.5 text-xs font-medium text-zinc-300 transition hover:border-zinc-600 hover:text-white sm:text-sm"
+          class="flex items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-900/70 px-4 py-1.5 text-xs font-medium text-zinc-300 transition hover:border-zinc-600 hover:text-white sm:text-sm"
         >
           <span>Anime</span>
           <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 opacity-70" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -98,11 +87,11 @@
     </div>
   </header>
 
-  <!-- Grille des Volumes Light Novels & Manga -->
-  <main id="top" class="mx-auto max-w-5xl px-4 py-8 pb-24">
-    <!-- Section Light Novels -->
+  <main id="top" class="mx-auto max-w-5xl px-4 py-8 pb-16">
+
+    <!-- ================= SECTION LIGHT NOVELS ================= -->
     <section id="sectionLN">
-      <div id="light-novels" class="mb-6 flex items-center justify-between">
+      <div class="mb-6 flex items-center justify-between">
         <h2 class="text-base font-semibold text-zinc-200 sm:text-lg">
           Light Novels
         </h2>
@@ -114,19 +103,19 @@
       </div>
     </section>
 
-    <!-- Section Manga -->
+    <!-- ================= SECTION MANGA ================= -->
     <section id="sectionManga" class="hidden">
       <div class="mb-6">
         <h2 class="text-base font-semibold text-zinc-200 sm:text-lg">
           Manga
         </h2>
         <p class="mt-0.5 text-xs text-zinc-500">
-          Choisissez votre langue de lecture.
+          Choisissez votre langue pour commencer ou reprendre la lecture.
         </p>
       </div>
 
       <div class="flex flex-col gap-4">
-        <!-- Carte 1 : Chapitres 1 à 74 (Français) -->
+        <!-- Chapitres 1 à 74 (Français) -->
         <a
           href="https://aniverse.fr/read/bungou-stray-dogs/e3abf2eb-5efe-4b3f-afd5-66f350bd3963"
           target="_blank"
@@ -152,7 +141,7 @@
           </span>
         </a>
 
-        <!-- Carte 2 : La suite en anglais -->
+        <!-- La suite en anglais -->
         <a
           href="https://sites.google.com/view/bsd-bibliophileonlinelibrary/bungou-stray-dogs-manga-and-light-novels"
           target="_blank"
@@ -179,23 +168,24 @@
         </a>
       </div>
     </section>
+
   </main>
 
-  <!-- Modale de lecture PDF -->
+  <!-- ================= MODALE LECTEUR PDF ================= -->
   <div id="pdfModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-3 backdrop-blur-sm sm:p-6">
     <div class="flex h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950 shadow-2xl">
       <!-- Barre supérieure de la modale -->
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 bg-zinc-900/90 px-4 py-3 sm:px-5">
-        <div class="min-w-0 flex-1">
+      <div class="flex items-center justify-between gap-3 border-b border-zinc-800 bg-zinc-900/90 px-4 py-3">
+        <div class="min-w-0">
           <h3 id="modalTitle" class="truncate text-sm font-semibold text-zinc-100 sm:text-base"></h3>
           <p id="modalSubtitle" class="truncate text-xs text-zinc-400"></p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex shrink-0 items-center gap-2">
           <a
-            id="modalDownloadBtn"
+            id="modalDownload"
             href="#"
             download
-            class="inline-flex items-center gap-1.5 rounded-xl bg-red-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-red-500 sm:text-sm"
+            class="inline-flex items-center gap-1.5 rounded-lg bg-red-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-red-500 sm:px-4 sm:py-2 sm:text-sm"
           >
             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
@@ -203,11 +193,11 @@
             <span>Télécharger le PDF</span>
           </a>
           <a
-            id="modalOpenTabBtn"
+            id="modalOpenTab"
             href="#"
             target="_blank"
             rel="noopener noreferrer"
-            class="hidden items-center justify-center rounded-xl border border-zinc-700 bg-zinc-800/80 p-2 text-zinc-300 transition hover:border-zinc-500 hover:text-white sm:inline-flex"
+            class="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-700 bg-zinc-800 text-zinc-300 transition hover:bg-zinc-700 hover:text-white sm:h-9 sm:w-9"
             title="Ouvrir dans un nouvel onglet"
           >
             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -215,9 +205,9 @@
             </svg>
           </a>
           <button
-            id="closeModalBtn"
+            id="closeModal"
             type="button"
-            class="flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-700 bg-zinc-800/80 text-zinc-300 transition hover:border-zinc-500 hover:text-white"
+            class="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-700 bg-zinc-800 text-zinc-300 transition hover:bg-zinc-700 hover:text-white sm:h-9 sm:w-9"
             title="Fermer"
           >
             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -227,166 +217,147 @@
         </div>
       </div>
 
-      <!-- Zone d'affichage du PDF -->
+      <!-- Lecteur PDF intégré -->
       <div class="relative flex-1 bg-zinc-900">
-        <iframe id="pdfViewer" src="" class="h-full w-full border-0" title="Lecteur PDF"></iframe>
-      </div>
-    </div>
-  </div>
-
-  <!-- Notification Toast interactive -->
-  <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 z-50 hidden w-[90%] max-w-md -translate-x-1/2 rounded-2xl border border-zinc-700/80 bg-zinc-900/95 p-4 shadow-2xl backdrop-blur-md">
-    <div class="flex items-start gap-3">
-      <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-red-600/20 text-red-400">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-        </svg>
-      </div>
-      <div class="flex-1 text-xs sm:text-sm">
-        <p id="toastTitle" class="font-semibold text-zinc-100"></p>
-        <p id="toastDesc" class="mt-0.5 text-zinc-400"></p>
+        <iframe
+          id="pdfFrame"
+          src=""
+          class="h-full w-full border-0"
+          allow="autoplay"
+        ></iframe>
       </div>
     </div>
   </div>
 
   <script>
-    // Données des 9 Light Novels avec dégradés et motifs japonais pour l'aperçu
+    // Liste des 9 Light Novels
     const volumes = [
       {
         num: 1,
         title: "Volume 1",
         subtitle: "Osamu Dazai's Entrance Exam",
-        kanji: "太宰治の入社試験",
         image: "images/vol1.jpg",
         pdf: "ln/vol1.pdf",
         badge: "Début des LN",
         badgeClass: "bg-emerald-500/90 text-white",
-        gradient: "from-amber-950/80 via-zinc-900 to-zinc-950",
-        accent: "text-amber-400/80"
+        kanji: "太宰治の入社試験",
+        gradient: "from-stone-900 via-amber-950/60 to-zinc-950"
       },
       {
         num: 2,
         title: "Volume 2",
         subtitle: "Osamu Dazai and the Dark Era",
-        kanji: "太宰治と黒の時代",
         image: "images/vol2.jpg",
         pdf: "ln/vol2.pdf",
         badge: null,
         badgeClass: "",
-        gradient: "from-red-950/80 via-zinc-900 to-zinc-950",
-        accent: "text-red-400/80"
+        kanji: "黒の時代",
+        gradient: "from-zinc-900 via-red-950/60 to-black"
       },
       {
         num: 3,
         title: "Volume 3",
         subtitle: "The Untold Origins of the Detective Agency",
-        kanji: "探偵社設立秘話",
         image: "images/vol3.jpg",
         pdf: "ln/vol3.pdf",
         badge: null,
         badgeClass: "",
-        gradient: "from-emerald-950/80 via-zinc-900 to-zinc-950",
-        accent: "text-emerald-400/80"
+        kanji: "探偵社設立秘話",
+        gradient: "from-slate-900 via-indigo-950/60 to-zinc-950"
       },
       {
         num: 4,
         title: "Volume 4",
         subtitle: "55 Minutes",
-        kanji: "55Minutes",
         image: "images/vol4.jpg",
-        pdf: "ln/vol4.pdf",
+        pdf: "https://drive.google.com/file/d/1d-IVbpb8jq0_TfbkDzoS5QWxuXY6vpvf/preview",
+        downloadUrl: "https://drive.google.com/uc?export=download&id=1d-IVbpb8jq0_TfbkDzoS5QWxuXY6vpvf",
+        openUrl: "https://drive.google.com/file/d/1d-IVbpb8jq0_TfbkDzoS5QWxuXY6vpvf/view",
         badge: null,
         badgeClass: "",
-        gradient: "from-sky-950/80 via-zinc-900 to-zinc-950",
-        accent: "text-sky-400/80"
+        kanji: "55 Minutes",
+        gradient: "from-zinc-900 via-sky-950/60 to-zinc-950"
       },
       {
         num: 5,
         title: "Volume 5",
         subtitle: "DEAD APPLE",
-        kanji: "デッドアップル",
         image: "images/vol5.jpg",
-        pdf: "ln/vol5.pdf",
         externalUrl: "https://franime.fr/anime/bungou-stray-dogs-dead-apple?s=1&ep=1&lang=vo&anime_id=13570",
-        badge: "Film (VO)",
-        badgeClass: "bg-purple-600/90 text-white",
-        gradient: "from-purple-950/80 via-zinc-900 to-zinc-950",
-        accent: "text-purple-400/80"
+        badge: "FILM",
+        badgeClass: "bg-red-600/90 text-white",
+        kanji: "DEAD APPLE",
+        gradient: "from-zinc-900 via-rose-950/60 to-black"
       },
       {
         num: 6,
         title: "Volume 6",
         subtitle: "BEAST",
-        kanji: "白の芥川、黒の敦",
         image: "images/vol6.jpg",
         pdf: "ln/vol6.pdf",
         badge: null,
         badgeClass: "",
-        gradient: "from-zinc-800/80 via-zinc-900 to-black",
-        accent: "text-zinc-300/80"
+        kanji: "BEAST",
+        gradient: "from-neutral-900 via-zinc-800 to-black"
       },
       {
         num: 7,
         title: "Volume 7",
         subtitle: "Dazai, Chuuya, Age Fifteen",
-        kanji: "太宰、中也、十五歳",
         image: "images/vol7.jpg",
         pdf: "ln/vol7.pdf",
         badge: null,
         badgeClass: "",
-        gradient: "from-orange-950/80 via-zinc-900 to-zinc-950",
-        accent: "text-orange-400/80"
+        kanji: "太宰、中也、十五歳",
+        gradient: "from-zinc-900 via-orange-950/60 to-zinc-950"
       },
       {
         num: 8,
         title: "Volume 8",
         subtitle: "STORM BRINGER",
-        kanji: "ストームブリンガー",
         image: "images/vol8.jpg",
         pdf: "ln/vol8.pdf",
         badge: null,
         badgeClass: "",
-        gradient: "from-indigo-950/80 via-zinc-900 to-zinc-950",
-        accent: "text-indigo-400/80"
+        kanji: "STORM BRINGER",
+        gradient: "from-zinc-900 via-purple-950/60 to-black"
       },
       {
         num: 9,
         title: "Volume 9",
         subtitle: "The Day I Picked Up Dazai",
-        kanji: "太宰を拾った日",
         image: "images/vol9.webp",
         pdf: "ln/vol9.pdf",
         badge: null,
         badgeClass: "",
-        gradient: "from-rose-950/80 via-zinc-900 to-zinc-950",
-        accent: "text-rose-400/80"
+        kanji: "太宰を拾った日",
+        gradient: "from-stone-900 via-emerald-950/50 to-zinc-950"
       }
     ];
 
     const grid = document.getElementById("volumeGrid");
     const volumeCount = document.getElementById("volumeCount");
-    const toast = document.getElementById("toast");
-    const toastTitle = document.getElementById("toastTitle");
-    const toastDesc = document.getElementById("toastDesc");
-    let toastTimer = null;
 
-    function showToast(vol) {
-      toastTitle.textContent = `${vol.title} — ${vol.subtitle}`;
-      toastDesc.textContent = `Ouverture simulée : ${vol.pdf}`;
-      toast.classList.remove("hidden");
-      toast.classList.remove("toast-enter");
-      void toast.offsetWidth; // Force reflow for animation restart
-      toast.classList.add("toast-enter");
+    // Gestion automatique des extensions d'images si une extension ne correspond pas
+    window.handleImgError = function(img) {
+      const exts = ["jpg", "png", "webp", "jpeg"];
+      let tried = img.dataset.tried ? img.dataset.tried.split(",") : [];
+      const src = img.getAttribute("src");
+      const currentExt = src.split(".").pop().toLowerCase();
+      if (!tried.includes(currentExt)) tried.push(currentExt);
 
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add("hidden");
-      }, 3200);
-    }
+      const nextExt = exts.find(e => !tried.includes(e));
+      if (nextExt) {
+        img.dataset.tried = tried.join(",");
+        img.src = src.replace(/\.[^.]+$/, "." + nextExt);
+      } else {
+        img.style.display = "none";
+      }
+    };
 
-    // Affichage des cartes Light Novels avec couvertures stylisées
     function renderVolumes(list) {
       volumeCount.textContent = `${list.length} volume${list.length > 1 ? "s" : ""}`;
+
       if (list.length === 0) {
         grid.innerHTML = `
           <div class="col-span-full rounded-2xl border border-zinc-800 bg-zinc-900/40 p-8 text-center text-sm text-zinc-400">
@@ -396,111 +367,97 @@
         return;
       }
 
-      grid.innerHTML = list.map(vol => `
-        <article
-          onclick="handleVolumeClick(${vol.num})"
-          role="button"
-          tabindex="0"
-          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleVolumeClick(${vol.num});}"
-          class="card-hover group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-zinc-800/90 bg-zinc-900/60"
-        >
-          <div class="relative flex aspect-[2/3] w-full flex-col justify-between overflow-hidden bg-gradient-to-br ${vol.gradient} p-4">
-            <img
-              src="${vol.image}"
-              alt="Bungou Stray Dogs ${vol.title} - ${vol.subtitle}"
-              loading="lazy"
-              data-fallback-idx="0"
-              onerror="handleImgError(this, ${vol.num})"
-              class="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-105"
-            />
-            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-transparent to-zinc-950/20"></div>
+      grid.innerHTML = list.map(vol => {
+        const isExternal = Boolean(vol.externalUrl);
+        const tag = isExternal ? "a" : "button";
+        const attrs = isExternal
+          ? `href="${vol.externalUrl}" target="_blank" rel="noopener noreferrer"`
+          : `type="button" onclick="openPdfModal(${vol.num})"`;
 
-            <div class="relative z-10 flex items-start justify-between gap-2">
-              ${vol.badge
-                ? `<span class="rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide shadow-sm ${vol.badgeClass}">${vol.badge}</span>`
-                : `<span></span>`
-              }
-              <span class="rounded-md border border-white/10 bg-black/40 px-1.5 py-0.5 text-[10px] font-medium text-zinc-300 backdrop-blur-sm">${vol.externalUrl ? "FILM" : "PDF"}</span>
+        return `
+          <${tag}
+            ${attrs}
+            class="card-hover group relative flex flex-col overflow-hidden rounded-2xl border border-zinc-800/90 bg-zinc-900/60 text-left"
+          >
+            <div class="relative aspect-[2/3] w-full overflow-hidden bg-gradient-to-br ${vol.gradient}">
+              <!-- Fond de secours avec kanji -->
+              <div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
+                <span class="text-xs font-medium tracking-[0.2em] text-zinc-400/80 uppercase">Bungou Stray Dogs</span>
+                <span class="mt-2 text-lg font-bold text-zinc-100/90">${vol.kanji}</span>
+                <span class="mt-1 text-xs text-zinc-500">Vol. ${vol.num}</span>
+              </div>
+
+              <!-- Image de couverture -->
+              <img
+                src="${vol.image}"
+                alt="Bungou Stray Dogs ${vol.title} - ${vol.subtitle}"
+                loading="lazy"
+                onerror="handleImgError(this)"
+                class="relative z-10 h-full w-full object-cover transition duration-300 group-hover:scale-105"
+              />
+              <div class="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-zinc-950/90 via-transparent to-transparent"></div>
+
+              ${vol.badge ? `
+                <span class="absolute left-2 top-2 z-30 rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide shadow-md backdrop-blur-sm ${vol.badgeClass}">
+                  ${vol.badge}
+                </span>
+              ` : ""}
+
+              <span class="absolute bottom-2 right-2 z-30 rounded-md border border-zinc-700/80 bg-zinc-950/80 px-1.5 py-0.5 text-[10px] font-medium text-zinc-300 backdrop-blur-sm">
+                ${isExternal ? "FRANIME" : "PDF"}
+              </span>
             </div>
 
-            <div class="my-auto text-center">
-              <p class="font-jp text-lg font-bold tracking-widest ${vol.accent} opacity-90 transition group-hover:scale-105 sm:text-xl">
-                ${vol.kanji}
-              </p>
+            <div class="flex flex-1 flex-col justify-between p-3">
+              <div>
+                <h3 class="text-sm font-semibold text-zinc-100 transition group-hover:text-red-400">
+                  ${vol.title}
+                </h3>
+                <p class="mt-0.5 line-clamp-2 text-xs text-zinc-500">${vol.subtitle}</p>
+              </div>
+              <div class="mt-3 flex items-center justify-between text-[11px] font-medium text-zinc-400 transition group-hover:text-red-400">
+                <span>${isExternal ? "Regarder le film" : "Lire & Télécharger"}</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
             </div>
-
-            <div class="relative z-10 flex items-end justify-between border-t border-white/10 pt-2">
-              <span class="text-[10px] uppercase tracking-widest text-zinc-400">BSD • LN</span>
-              <span class="text-xs font-semibold text-zinc-200">#${vol.num}</span>
-            </div>
-          </div>
-
-          <div class="flex flex-1 flex-col justify-between gap-3 p-3">
-            <div>
-              <h3 class="text-sm font-semibold text-zinc-100 transition group-hover:text-red-400">
-                ${vol.title}
-              </h3>
-              <p class="mt-0.5 line-clamp-2 text-xs text-zinc-500">${vol.subtitle}</p>
-            </div>
-            ${vol.externalUrl
-              ? `<a
-                  href="${vol.externalUrl}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onclick="event.stopPropagation();"
-                  class="flex w-full items-center justify-center gap-1.5 rounded-xl border border-purple-500/40 bg-purple-600/20 px-2.5 py-2 text-xs font-medium text-purple-300 transition hover:border-purple-400 hover:bg-purple-600/30 hover:text-white"
-                  title="Regarder DEAD APPLE sur FrAnime"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                  Regarder
-                </a>`
-              : `<a
-                  href="${vol.pdf}"
-                  download="Bungou-Stray-Dogs-${vol.title.replace(/\s+/g, '-')}.pdf"
-                  onclick="event.stopPropagation(); showDownloadToast(${vol.num});"
-                  class="flex w-full items-center justify-center gap-1.5 rounded-xl border border-zinc-700/80 bg-zinc-800/80 px-2.5 py-2 text-xs font-medium text-zinc-200 transition hover:border-red-500/60 hover:bg-red-600/20 hover:text-red-300"
-                  title="Télécharger ${vol.title} en PDF"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                  </svg>
-                  Télécharger
-                </a>`
-            }
-          </div>
-        </article>
-      `).join("");
+          </${tag}>
+        `;
+      }).join("");
     }
 
+    // Affichage initial
+    renderVolumes(volumes);
+
+    // Modale PDF
     const pdfModal = document.getElementById("pdfModal");
-    const pdfViewer = document.getElementById("pdfViewer");
+    const pdfFrame = document.getElementById("pdfFrame");
     const modalTitle = document.getElementById("modalTitle");
     const modalSubtitle = document.getElementById("modalSubtitle");
-    const modalDownloadBtn = document.getElementById("modalDownloadBtn");
-    const modalOpenTabBtn = document.getElementById("modalOpenTabBtn");
-    const closeModalBtn = document.getElementById("closeModalBtn");
+    const modalDownload = document.getElementById("modalDownload");
+    const modalOpenTab = document.getElementById("modalOpenTab");
+    const closeModalBtn = document.getElementById("closeModal");
 
-    function openPdfModal(vol) {
+    window.openPdfModal = function(num) {
+      const vol = volumes.find(v => v.num === num);
+      if (!vol || !vol.pdf) return;
+
       modalTitle.textContent = vol.title;
       modalSubtitle.textContent = vol.subtitle;
-      pdfViewer.src = vol.pdf;
-      modalDownloadBtn.href = vol.pdf;
-      modalDownloadBtn.download = `Bungou-Stray-Dogs-${vol.title.replace(/\s+/g, "-")}.pdf`;
-      modalDownloadBtn.onclick = () => showDownloadToast(vol.num);
-      modalOpenTabBtn.href = vol.pdf;
+      pdfFrame.src = vol.pdf;
+      modalDownload.href = vol.downloadUrl || vol.pdf;
+      modalOpenTab.href = vol.openUrl || vol.pdf;
 
       pdfModal.classList.remove("hidden");
       pdfModal.classList.add("flex");
       document.body.classList.add("overflow-hidden");
-    }
+    };
 
     function closePdfModal() {
       pdfModal.classList.add("hidden");
       pdfModal.classList.remove("flex");
-      pdfViewer.src = "";
+      pdfFrame.src = "";
       document.body.classList.remove("overflow-hidden");
     }
 
@@ -509,74 +466,19 @@
       if (e.target === pdfModal) closePdfModal();
     });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !pdfModal.classList.contains("hidden")) {
-        closePdfModal();
-      }
+      if (e.key === "Escape" && !pdfModal.classList.contains("hidden")) closePdfModal();
     });
-
-    window.handleVolumeClick = function(num) {
-      const vol = volumes.find(v => v.num === num);
-      if (!vol) return;
-      if (vol.externalUrl) {
-        window.open(vol.externalUrl, "_blank", "noopener,noreferrer");
-      } else {
-        openPdfModal(vol);
-      }
-    };
-
-    // Gestion du repli si une image ne charge pas (essaie d'autres extensions puis affiche le fond kanji)
-    window.handleImgError = function(img, num) {
-      const exts = ["jpg", "png", "webp", "jpeg"];
-      let idx = parseInt(img.dataset.fallbackIdx || "0", 10);
-      if (idx < exts.length) {
-        img.dataset.fallbackIdx = String(idx + 1);
-        const nextSrc = `images/vol${num}.${exts[idx]}`;
-        if (img.getAttribute("src") !== nextSrc) {
-          img.src = nextSrc;
-          return;
-        }
-        window.handleImgError(img, num);
-        return;
-      }
-      img.onerror = null;
-      img.classList.add("hidden");
-    };
-
-    window.showDownloadToast = function(num) {
-      const vol = volumes.find(v => v.num === num);
-      if (!vol) return;
-      toastTitle.textContent = `Téléchargement : ${vol.title}`;
-      toastDesc.textContent = `Fichier : ${vol.pdf}`;
-      toast.classList.remove("hidden");
-      toast.classList.remove("toast-enter");
-      void toast.offsetWidth;
-      toast.classList.add("toast-enter");
-
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add("hidden");
-      }, 3200);
-    };
-
-    // Affichage initial
-    renderVolumes(volumes);
 
     // Gestion des onglets (Light Novels / Manga)
     const tabLN = document.getElementById("tabLN");
     const tabManga = document.getElementById("tabManga");
     const sectionLN = document.getElementById("sectionLN");
     const sectionManga = document.getElementById("sectionManga");
-    const toggleBtn = document.getElementById("toggleSearch");
-    const searchBar = document.getElementById("searchBar");
-    const searchInput = document.getElementById("searchInput");
 
     const activeTabClasses = ["bg-red-600/20", "text-red-400", "ring-1", "ring-red-500/40", "font-semibold"];
     const inactiveTabClasses = ["border", "border-zinc-800", "bg-zinc-900/70", "text-zinc-300", "hover:border-zinc-600", "hover:text-white", "font-medium"];
 
-    let currentTab = "ln";
-
     function switchTab(tab) {
-      currentTab = tab;
       if (tab === "ln") {
         sectionLN.classList.remove("hidden");
         sectionManga.classList.add("hidden");
@@ -584,8 +486,6 @@
         tabLN.classList.remove(...inactiveTabClasses);
         tabManga.classList.remove(...activeTabClasses);
         tabManga.classList.add(...inactiveTabClasses);
-        searchInput.placeholder = "Filtrer par titre ou numéro (ex: Dazai, 1, Storm Bringer)...";
-        toggleBtn.classList.remove("opacity-40", "pointer-events-none");
       } else {
         sectionManga.classList.remove("hidden");
         sectionLN.classList.add("hidden");
@@ -593,16 +493,17 @@
         tabManga.classList.remove(...inactiveTabClasses);
         tabLN.classList.remove(...activeTabClasses);
         tabLN.classList.add(...inactiveTabClasses);
-        searchBar.classList.add("hidden");
-        toggleBtn.classList.add("opacity-40", "pointer-events-none");
       }
-      applyFilter();
     }
 
     tabLN.addEventListener("click", () => switchTab("ln"));
     tabManga.addEventListener("click", () => switchTab("manga"));
 
     // Gestion de la barre de recherche
+    const toggleBtn = document.getElementById("toggleSearch");
+    const searchBar = document.getElementById("searchBar");
+    const searchInput = document.getElementById("searchInput");
+
     toggleBtn.addEventListener("click", () => {
       searchBar.classList.toggle("hidden");
       if (!searchBar.classList.contains("hidden")) {
@@ -610,18 +511,14 @@
       }
     });
 
-    function applyFilter() {
-      const q = searchInput.value.trim().toLowerCase();
-      if (currentTab === "ln") {
-        renderVolumes(volumes.filter(v =>
-          v.title.toLowerCase().includes(q) ||
-          v.subtitle.toLowerCase().includes(q) ||
-          String(v.num).includes(q)
-        ));
-      }
-    }
-
-    searchInput.addEventListener("input", applyFilter);
+    searchInput.addEventListener("input", (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      renderVolumes(volumes.filter(v =>
+        v.title.toLowerCase().includes(q) ||
+        v.subtitle.toLowerCase().includes(q) ||
+        String(v.num).includes(q)
+      ));
+    });
   </script>
 </body>
 </html>
